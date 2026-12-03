@@ -61,7 +61,6 @@ Phần 1 — Verifier: code trả PASS hoặc FAIL kèm lý do; thử lừa veri
 - **Rà trên dữ liệu thật:** chấm lại toàn bộ 760 lượt trong 16 file `runs.jsonl` (pilot, hiệu chỉnh, archive gemma, chạy chính thức) bằng verifier v1: 0 lượt lệch, nên không đổi `VERIFIER_VERSION`. Ca lách thật từ model: ở pilot 1, llama-3.1-8b viết lời giải và 14/19 câu "Sai định dạng" có số cuối đúng; verifier chấm FAIL đúng quy tắc.
 - **Chạy lại README nộp** (người không viết README): mọi lệnh ở mục 3 của `submission/README.md` cho đúng số đã ghi. Phát hiện `python -m src.redteam` crash `UnicodeEncodeError` trên console Windows không bật UTF-8; đã sửa.
 - Tích hợp: chuyển test sang `unittest`, import kiểu package `src` theo khung của Thịnh; thử ghép PR #1 với PR #2 trước khi merge.
-- Dùng AI coding assistant (Claude Code) để viết verifier, test, red team và kiểm số liệu; tôi đọc, chạy lại và chịu trách nhiệm giải thích verifier. Đã ghi trong README.
 
 ### Bằng chứng
 
@@ -83,7 +82,6 @@ Phần 2 — Dataset và README: sinh, chấm, lọc dữ liệu; ghi số liệ
 - Chọn model qua pilot: `llama-3.1-8b-instruct` 0/30 PASS (19 lượt sai định dạng vì viết lời giải), hiệu chỉnh 12 model, chạy `gemma-3-12b-it` 100 seed × 2 (26/200 PASS, lưu ở `data/archive_gemma-3-12b/`), rồi chọn `qwen/qwen3-30b-a3b-instruct-2507`.
 - Dataset chính thức: sinh **300** lượt (100 seed × 3), **82 PASS / 218 FAIL**, giữ **30** mẫu sau loại trùng theo `expression` + `answer` nguyên văn (bỏ 52 bản trùng). Lý do loại: toàn bộ 218 lượt FAIL là "Sai đáp án". Tổng chi phí API 0.0056 USD.
 - Viết `submission/README.md`: task, model/cấu hình, cách chạy, verifier, ca thử lừa (gồm ca thật từ model: lời giải có số cuối đúng vẫn bị FAIL "Sai định dạng"), số liệu, quy tắc lọc, giới hạn.
-- Dùng AI coding assistant (Claude Code) để viết code, test và README; tôi chạy lại và kiểm số liệu. Đã ghi trong README.
 
 ### Bằng chứng
 
