@@ -33,6 +33,7 @@ Giới hạn tái lập: model qua API (OpenRouter có thể định tuyến t�
 ## 3. Cách chạy
 
 ```bash
+python3 -m pip install -r requirements-dev.txt  # chỉ cần pytest để chạy test
 python3 -m pytest -q tests/                     # 37 test: environment, verifier, pipeline
 python3 -m src.redteam                          # ca thử lừa verifier
 python3 src/generate_dataset.py stats --calls data/calls.jsonl   # tính lại bảng mục 6
