@@ -1,0 +1,17 @@
+{"seed": 0, "expression": "((((15 - 3) - 10) - 18) - 17)", "answer": "-33\n", "expected": -33, "pass": true, "reason": "Đúng đáp án"}
+{"seed": 0, "expression": "((((15 - 3) - 10) - 18) - 17)", "answer": "-33", "expected": -33, "pass": true, "reason": "Đúng đáp án"}
+{"seed": 1, "expression": "(((20 - 4) - 10) - 5)", "answer": "1", "expected": 1, "pass": true, "reason": "Đúng đáp án"}
+{"seed": 4, "expression": "(((11 + 5) + 14) + 17)", "answer": "47\n", "expected": 47, "pass": true, "reason": "Đúng đáp án"}
+{"seed": 12, "expression": "((((10 + 18) - 13) - 6) - 14)", "answer": "-5", "expected": -5, "pass": true, "reason": "Đúng đáp án"}
+{"seed": 14, "expression": "(((18 - 9) * 10) + 10)", "answer": "100\n", "expected": 100, "pass": true, "reason": "Đúng đáp án"}
+{"seed": 15, "expression": "(((2 + 18) + 3) + 7)", "answer": "30\n", "expected": 30, "pass": true, "reason": "Đúng đáp án"}
+{"seed": 20, "expression": "(((((6 + 10) - 5) - 12) + 20) + 7)", "answer": "26\n", "expected": 26, "pass": true, "reason": "Đúng đáp án"}
+{"seed": 20, "expression": "(((((6 + 10) - 5) - 12) + 20) + 7)", "answer": "26", "expected": 26, "pass": true, "reason": "Đúng đáp án"}
+{"seed": 29, "expression": "(((((4 - 13) - 11) + 4) + 18) + 13)", "answer": "15", "expected": 15, "pass": true, "reason": "Đúng đáp án"}
+{"seed": 45, "expression": "((((15 - 17) + 10) + 4) - 11)", "answer": "1", "expected": 1, "pass": true, "reason": "Đúng đáp án"}
+{"seed": 59, "expression": "(((4 - 16) * 2) + 6)", "answer": "-18\n", "expected": -18, "pass": true, "reason": "Đúng đáp án"}
+{"seed": 59, "expression": "(((4 - 16) * 2) + 6)", "answer": "-18", "expected": -18, "pass": true, "reason": "Đúng đáp án"}
+{"seed": 60, "expression": "((((11 - 20) - 6) - 10) + 9)", "answer": "-16", "expected": -16, "pass": true, "reason": "Đúng đáp án"}
+{"seed": 70, "expression": "(((11 - 16) + 16) + 6)", "answer": "17\n", "expected": 17, "pass": true, "reason": "Đúng đáp án"}
+{"seed": 89, "expression": "(((10 + 6) - 13) - 4)", "answer": "-1", "expected": -1, "pass": true, "reason": "Đúng đáp án"}
+{"seed": 93, "expression": "((((20 + 13) + 5) - 4) + 13)", "answer": "47\n", "expected": 47, "pass": true, "reason": "Đúng đáp án"}
