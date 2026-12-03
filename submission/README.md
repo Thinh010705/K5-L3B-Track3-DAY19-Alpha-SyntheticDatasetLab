@@ -33,13 +33,14 @@ Giới hạn tái lập: model qua API (OpenRouter có thể định tuyến t�
 ## 3. Cách chạy
 
 ```bash
-python3 -m pytest -q tests/                     # 76 test: environment, verifier, pipeline
-python3 src/redteam.py                          # ca thử lừa verifier
+python3 -m pytest -q tests/                     # 37 test: environment, verifier, pipeline
+python3 -m src.redteam                          # ca thử lừa verifier
 python3 src/generate_dataset.py stats --calls data/calls.jsonl   # tính lại bảng mục 6
 # Sinh lại (cần key, không ghi key vào repo):
 export OPENROUTER_API_KEY=...
 python3 src/generate_dataset.py run --seeds 0-99 --attempts 3 --runs data/new_runs.jsonl --calls data/new_calls.jsonl
-python3 src/generate_dataset.py filter          # -> data/accepted.jsonl, data/rejected_examples.jsonl
+python3 src/generate_dataset.py filter --runs data/new_runs.jsonl --accepted data/new_accepted.jsonl --rejected data/new_rejected.jsonl
+# (không đối số: filter/stats đọc data/runs.jsonl chính thức)
 ```
 
 Đếm độc lập không cần script: `wc -l < data/runs.jsonl` (300), `grep -c '"pass": true' data/runs.jsonl` (82), `wc -l < data/accepted.jsonl` (30).
@@ -50,9 +51,9 @@ python3 src/generate_dataset.py filter          # -> data/accepted.jsonl, data/r
 
 ## 5. Ca thử lừa verifier
 
-`python3 src/redteam.py` (kết quả: [data/redteam.md](../data/redteam.md)) chạy 10 output lách qua verifier và hai cách cài "ngây thơ" trông như đúng hợp đồng. `int(answer.strip())` cho PASS với `6_1`, `٦١`, `６１`; `re.fullmatch(r"[+-]?\d+")` cho PASS với chữ số Unicode và crash với số 5000 chữ số. **verifier.py chấm đúng cả 10 ca** nhờ chỉ nhận `[0-9]` ASCII và so sánh dạng chuỗi.
+`python3 -m src.redteam` (kết quả: [data/redteam.md](../data/redteam.md)) chạy 10 output lách qua verifier và hai cách cài "ngây thơ" trông như đúng quy tắc ở mục 4. `int(answer.strip())` cho PASS với `6_1`, `٦١`, `６１`; `re.fullmatch(r"[+-]?\d+")` cho PASS với chữ số Unicode và crash với số 5000 chữ số. **verifier.py chấm đúng cả 10 ca** nhờ chỉ nhận `[0-9]` ASCII và so sánh dạng chuỗi.
 
-Ca lừa có thật từ model: llama-3.1-8b (pilot 1) trả lời kiểu `((13 * 14) + 6) + 8\n= 182 + 6 ...\n= 196`, trong đó 14/19 câu có **số cuối đúng**. Verifier chấm FAIL "Sai định dạng" đúng theo hợp đồng; một verifier "nhặt số cuối" sẽ cho các câu này PASS.
+Ca lừa có thật từ model: llama-3.1-8b (pilot 1) trả lời kiểu `((13 * 14) + 6) + 8\n= 182 + 6 ...\n= 196`, trong đó 14/19 câu có **số cuối đúng**. Verifier chấm FAIL "Sai định dạng" đúng quy tắc ở mục 4; một verifier "nhặt số cuối" sẽ cho các câu này PASS.
 
 ## 6. Số liệu (chạy chính thức)
 
