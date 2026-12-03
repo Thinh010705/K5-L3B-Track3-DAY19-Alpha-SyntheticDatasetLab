@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pipeline sinh dataset LAB 19: model -> raw run -> verifier -> lọc -> thống kê.
 
-Phụ trách: Hoàng Minh Quyền. Giao diện và schema theo CONTRACT.md.
+Phụ trách: Hoàng Minh Quyền. Giao diện và schema theo hợp đồng chung của nhóm.
 - data/runs.jsonl: đúng 6 trường (seed, expression, answer, expected, pass, reason),
   một dòng cho mỗi lượt model CÓ câu trả lời. Chỉ ghi thêm (append), không ghi đè.
 - data/calls.jsonl: nhật ký mọi lần gọi model (thành công/lỗi API/timeout), kèm model,
@@ -32,7 +32,7 @@ RUN_FIELDS = {"seed": int, "expression": str, "answer": str, "expected": int, "p
 # OpenRouter (cùng lựa chọn với code của Thịnh); temperature 0.8 và max_tokens 256 giữ như bản của Thịnh.
 # Đổi model/nhà cung cấp bằng cờ --base-url/--model/--api-key-env (vd. Ollama local: --api-key-env "").
 DEFAULT_BASE_URL = "https://openrouter.ai/api/v1"
-DEFAULT_MODEL = "meta-llama/llama-3.1-8b-instruct"
+DEFAULT_MODEL = "qwen/qwen3-30b-a3b-instruct-2507"
 DEFAULT_API_KEY_ENV = "OPENROUTER_API_KEY"
 DEFAULT_TEMPERATURE = 0.8
 MAX_TOKENS = 256
@@ -239,7 +239,7 @@ def compute_stats(runs: list[dict], accepted: list[dict], calls: list[dict] | No
 
 # ---------------------------------------------------------------- integration
 def load_components():
-    """Nối environment (Thịnh: src/environment.py) và verifier (Quang: src/verifier.py) theo CONTRACT.md mục 2."""
+    """Nối environment (Thịnh: src/environment.py) và verifier (Quang: src/verifier.py)."""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from environment import ArithmeticEnvironment
     from verifier import verify
