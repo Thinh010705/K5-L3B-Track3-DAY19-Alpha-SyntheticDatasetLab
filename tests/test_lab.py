@@ -7,7 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from src.environment import ArithmeticEnvironment
-from src.generate_dataset import make_record, request_completion, write_record
+from src.generate_dataset import main, make_record, request_completion, write_record
 from src.verifier import verify
 
 
@@ -89,6 +89,23 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(json.loads(path.read_text()), record)
         self.assertEqual(record["pass"], False)
         self.assertEqual(record["reason"], "Sai định dạng")
+
+    def test_api_timeout_is_saved_separately_and_next_attempt_runs(self):
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder) / "runs.jsonl"
+            args = [
+                "generate_dataset", "--model", "test/model", "--tasks", "1",
+                "--repeats", "2", "--interval", "0", "--output", str(output),
+            ]
+            with patch("sys.argv", args), patch.dict("os.environ", {"OPENROUTER_API_KEY": "fake"}), patch(
+                "src.generate_dataset.request_completion", side_effect=[TimeoutError(), " 61 "]
+            ):
+                main()
+
+            errors = output.with_name("runs_errors.jsonl")
+            self.assertEqual(len(output.read_text(encoding="utf-8").splitlines()), 1)
+            rows = [json.loads(line) for line in errors.read_text(encoding="utf-8").splitlines()]
+            self.assertEqual(rows, [{"seed": 0, "repeat": 1, "error_type": "TimeoutError", "http_status": None}])
 
 
 if __name__ == "__main__":

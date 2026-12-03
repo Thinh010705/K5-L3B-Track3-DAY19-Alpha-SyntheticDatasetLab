@@ -73,20 +73,43 @@ def main() -> None:
         parser.error("set OPENROUTER_API_KEY in the environment; do not put it in the repo")
     if args.output.exists():
         parser.error(f"output already exists: {args.output}; choose a new --output")
+    errors_output = args.output.with_name(f"{args.output.stem}_errors.jsonl")
+    if errors_output.exists():
+        parser.error(f"error log already exists: {errors_output}; choose a new --output")
 
+    attempted = 0
     completed = 0
+    stopped = False
     for seed in range(args.seed_start, args.seed_start + args.tasks):
         for repeat in range(args.repeats):
-            if completed:
+            if attempted:
                 time.sleep(args.interval)
             env = ArithmeticEnvironment()
             task = env.reset(seed)
-            answer = request_completion(env.prompt(), args.model, api_key, args.temperature)
+            attempted += 1
+            try:
+                answer = request_completion(env.prompt(), args.model, api_key, args.temperature)
+            except (OSError, ValueError, KeyError, IndexError, TypeError) as error:
+                status = getattr(error, "code", None)
+                write_record(errors_output, {
+                    "seed": seed,
+                    "repeat": repeat + 1,
+                    "error_type": type(error).__name__,
+                    "http_status": status,
+                })
+                print(f"seed={seed} repeat={repeat + 1} API_ERROR {type(error).__name__} {status}")
+                if status in (401, 403, 429):
+                    stopped = True
+                    break
+                continue
             env.step(answer)
             record = make_record(task, answer)
             write_record(args.output, record)
             completed += 1
             print(f"seed={seed} repeat={repeat + 1} {'PASS' if record['pass'] else 'FAIL'}")
+        if stopped:
+            break
+    print(f"attempted={attempted} completed={completed} api_errors={attempted - completed}")
 
 
 if __name__ == "__main__":

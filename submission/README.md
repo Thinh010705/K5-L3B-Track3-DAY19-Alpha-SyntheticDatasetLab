@@ -1,6 +1,6 @@
 # LAB 19 — Alpha · Tính biểu thức số học nhiều bước
 
-**Trạng thái:** Environment, verifier và khung gọi OpenRouter đã chạy test offline. **Chưa gọi model thật, chưa có dataset thực tế.** Các số liệu dưới đây sẽ được điền sau khi Quyền chạy API; không tính các ví dụ thử verifier là dữ liệu model sinh.
+**Trạng thái:** Environment, test offline và khung gọi OpenRouter đã chạy. Verifier chính thức và báo cáo red team do Quang phụ trách ở PR #1; phần tích hợp đang chờ PR đó. **Chưa gọi model thật, chưa có dataset thực tế.** Các số liệu dưới đây sẽ được điền sau khi Quyền chạy API; không tính các ví dụ thử verifier là dữ liệu model sinh.
 
 ## Task và cách chấm
 
@@ -12,10 +12,11 @@
 - Nếu người chạy đủ điều kiện dùng OpenRouter, đặt API key vào biến môi trường `OPENROUTER_API_KEY` trên máy của mình, không đưa key lên GitHub.
 - Sau khi chọn một model chat cố định trên OpenRouter, thay `MODEL_ID_CUA_NHOM` bằng ID đó và chạy thử một lượt: `python3 -m src.generate_dataset --model MODEL_ID_CUA_NHOM --tasks 1 --repeats 1 --output data/test_run.jsonl`.
 - Sau khi xác nhận lượt thử thành công, chạy pilot: `python3 -m src.generate_dataset --model MODEL_ID_CUA_NHOM --tasks 10 --repeats 3 --output data/runs.jsonl`. Ghi model ID, nhiệt độ (mặc định `0.8`), phạm vi seed và ngày chạy thực tế ở đây. Script chờ mặc định 3,1 giây giữa các lượt; model `:free` có hạn mức ngày. Lệnh sẽ từ chối ghi đè file output đã tồn tại.
+- Lỗi API/timeout được ghi riêng tại `data/runs_errors.jsonl` với seed, số lượt, loại lỗi và HTTP status (nếu có); chúng không được tính PASS/FAIL. Lỗi 401/403/429 làm script dừng để tránh gọi tiếp khi key hoặc hạn mức gặp vấn đề.
 
 ## Tự thử lừa verifier
 
-Ca kiểm tra offline: với đáp án chuẩn `61`, output `61 hoặc 62` bị chấm **FAIL — Sai định dạng**. Các ca `Đáp án là 61`, `61\n62` và `61.0` cũng bị loại. Ca này được kiểm bằng `tests/test_lab.py`; chưa ghi nhận lỗ hổng phải vá. Nhóm cần xem thêm output model thật sau pilot.
+Ca kiểm tra sơ bộ: với đáp án chuẩn `61`, output `61 hoặc 62` bị chấm **FAIL — Sai định dạng**. Các ca `Đáp án là 61`, `61\n62` và `61.0` cũng bị loại trong `tests/test_lab.py`. Quang sẽ thay phần này bằng kết quả red team chính thức của PR #1, gồm các ca `int()` và `\d` bị lách. Nhóm cần xem thêm output model thật sau pilot.
 
 ## Số liệu và giới hạn
 
