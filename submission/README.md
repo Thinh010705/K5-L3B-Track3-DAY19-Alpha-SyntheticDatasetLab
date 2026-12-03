@@ -82,4 +82,4 @@ Giữ lượt `pass = true`. Loại trùng theo cặp **`expression` + `answer` 
 
 ## 9. Công cụ AI
 
-Pipeline `src/generate_dataset.py`, `tests/test_generate_dataset.py` và README này được viết với hỗ trợ của Claude Code (AI coding assistant); người phụ trách đã chạy và kiểm số liệu.
+Thịnh dùng Codex hỗ trợ soạn `src/environment.py` và các test environment trong `tests/test_lab.py`. Quyền dùng Claude Code hỗ trợ viết pipeline `src/generate_dataset.py`, `tests/test_generate_dataset.py` và README này; nhóm đã chạy và kiểm số liệu như các lệnh ở mục 3.
