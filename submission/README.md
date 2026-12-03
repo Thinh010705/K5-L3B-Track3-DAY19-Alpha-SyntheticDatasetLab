@@ -56,6 +56,8 @@ python3 src/generate_dataset.py filter --runs data/new_runs.jsonl --accepted dat
 
 Ca lừa có thật từ model: llama-3.1-8b (pilot 1) trả lời kiểu `((13 * 14) + 6) + 8\n= 182 + 6 ...\n= 196`, trong đó 14/19 câu có **số cuối đúng**. Verifier chấm FAIL "Sai định dạng" đúng quy tắc ở mục 4; một verifier "nhặt số cuối" sẽ cho các câu này PASS.
 
+Chấm lại toàn bộ 760 lượt trong 16 file `data/**/runs.jsonl` bằng verifier v1 (`python3 src/generate_dataset.py rescore --runs <file> --out <tmp>` rồi so với file gốc): 0 lượt lệch, nên không đổi verifier sau khi có dữ liệu.
+
 ## 6. Số liệu (chạy chính thức)
 
 | Số liệu | Giá trị |
@@ -76,7 +78,7 @@ Giữ lượt `pass = true`. Loại trùng theo cặp **`expression` + `answer` 
 ## 8. Giới hạn
 
 - Dataset nhỏ: 30 mẫu từ 30/100 task, và thiên về task dễ: lượt không có phép nhân PASS 42/57, có ≥1 phép nhân chỉ PASS 40/243.
-- Model gần như trả cùng đáp án cho cùng seed dù temperature 0.8: chỉ 7/100 task có cả PASS lẫn FAIL.
+- Ít tín hiệu PASS/FAIL trong cùng task: chỉ 7/100 task có cả PASS lẫn FAIL. Không phải vì model lặp lại câu trả lời (chỉ 49/100 seed cho cùng câu trả lời ở cả 3 lượt; 31 seed có 2 câu khác nhau, 20 seed có 3), mà vì câu trả lời khác nhau thường đều sai: 44/51 seed có câu trả lời thay đổi vẫn FAIL cả 3 lượt.
 - Pass rate khi hiệu chỉnh (10/20 seed) cao hơn lần chạy chính thức (0.27 trên 100 seed): 20 seed quá ít để ước lượng độ khó.
 - Chỉ chấm câu trả lời cuối; dataset không chứa lời giải từng bước. Một model, một prompt tiếng Việt; pass rate không đại diện cho model khác.
 

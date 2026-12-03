@@ -58,6 +58,8 @@ def run(fn, answer):
 
 
 def main() -> None:
+    # Console Windows mặc định (cp1252) không in được tiếng Việt và chữ số Unicode.
+    sys.stdout.reconfigure(encoding="utf-8")
     print(f"Expected = {EXPECTED}, verifier.py {VERIFIER_VERSION}, Python {sys.version.split()[0]}\n")
     print("| Output | Mô tả | Đúng ra | naive_int | naive_regex | verifier.py |")
     print("|---|---|---|---|---|---|")
