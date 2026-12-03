@@ -4,7 +4,7 @@
 
 ## 1. Task và lý do chọn
 
-Mỗi task là một biểu thức gồm 4–6 số nguyên với `+`, `-`, `*` và ngoặc, tạo lại được từ `seed`. Model phải trả về **đúng một số nguyên**. Đáp án chuẩn do environment tính từ biểu thức có cấu trúc, nên code chấm được đúng/sai. Chi tiết giao diện: [CONTRACT.md](../CONTRACT.md).
+Mỗi task là một biểu thức gồm 4–6 số nguyên (2–20) với `+`, `-`, `*`, lồng ngoặc từ trái sang (vd. `((((15 - 3) - 10) - 18) - 17)`), tạo lại được từ `seed` (`src/environment.py`). Model phải trả về **đúng một số nguyên**. Đáp án chuẩn do environment tính từ biểu thức có cấu trúc, nên code chấm được đúng/sai. Chi tiết giao diện: [CONTRACT.md](../CONTRACT.md).
 
 _(Lý do chọn và độ khó sau pilot: chưa viết)_
 
@@ -12,8 +12,8 @@ _(Lý do chọn và độ khó sau pilot: chưa viết)_
 
 | Mục | Giá trị |
 | --- | --- |
-| Model | _(chưa chạy — dự kiến `gemini-3.5-flash-lite`, Gemini Developer API)_ |
-| Endpoint | Gemini, endpoint tương thích OpenAI |
+| Model | _(chưa chạy — nhóm cần chốt: Gemini theo CONTRACT hay OpenRouter theo nhánh của Thịnh)_ |
+| Endpoint | chuẩn OpenAI chat completions, đổi bằng `--base-url` |
 | temperature | _(chưa chạy)_ |
 | Ngày chạy | _(chưa chạy)_ |
 | Seed × lượt | _(chưa chạy)_ |
@@ -24,6 +24,7 @@ Giới hạn tái lập: model qua API không bảo đảm cùng output khi ch�
 
 ```bash
 export GEMINI_API_KEY=...                       # không ghi key vào repo
+# OpenRouter: thêm --base-url https://openrouter.ai/api/v1 --api-key-env OPENROUTER_API_KEY --model <id>
 python3 src/generate_dataset.py smoke           # gọi thử model 1 lần
 python3 src/generate_dataset.py run --seeds 0-9 --attempts 3 --sleep 4
 python3 src/generate_dataset.py filter          # -> data/accepted.jsonl, data/rejected_examples.jsonl
@@ -39,7 +40,7 @@ _(Kết quả test verifier: chưa chạy)_
 
 ## 5. Ca thử lừa verifier
 
-_(Chưa chạy: đầu vào lừa, verifier v1 chấm gì, cách vá nếu lọt, kết quả sau vá)_
+Quang chạy 10 output lách (Unicode digits, `6_1`, thẻ `<think>`, số 5000 chữ số…) qua verifier và hai cách cài ngây thơ: `python3 src/redteam.py`, kết quả ở [data/redteam.md](../data/redteam.md). _(Tóm tắt cho README: chưa viết; thêm ca lừa từ output model thật sau pilot)_
 
 ## 6. Số liệu
 

@@ -127,9 +127,10 @@ def _now() -> str:
 
 
 def run_batch(*, seeds: list[int], attempts: int, runs_path: Path, calls_path: Path, env: Any,
-              build_prompt: Callable, call_model: Callable, verify: Callable, call_meta: dict,
+              call_model: Callable, verify: Callable, call_meta: dict,
               sleep_s: float = 0.0, log: Callable = print) -> int:
-    """Chạy tới khi mỗi seed có đủ attempts câu trả lời trong runs_path (chạy lại = bù lượt thiếu)."""
+    """Chạy tới khi mỗi seed có đủ attempts câu trả lời trong runs_path (chạy lại = bù lượt thiếu).
+    Mỗi lượt: env.reset(seed) -> env.prompt() -> model -> env.step(answer) -> verify -> ghi."""
     runs_path, calls_path = Path(runs_path), Path(calls_path)
     have = Counter(r["seed"] for r in read_jsonl(runs_path)) if runs_path.exists() else Counter()
     written = 0
@@ -137,10 +138,10 @@ def run_batch(*, seeds: list[int], attempts: int, runs_path: Path, calls_path: P
         missing = attempts - have[seed]
         if missing <= 0:
             continue
-        task = env.reset(seed)
-        expression, expected = _field(task, "expression"), _field(task, "expected")
-        prompt = build_prompt(task)
         for _ in range(missing):
+            task = env.reset(seed)  # step() chỉ nhận một câu trả lời cho mỗi reset
+            expression, expected = _field(task, "expression"), _field(task, "expected")
+            prompt = env.prompt()
             call_log = {"seed": seed, **call_meta, "created_at": _now()}
             try:
                 out = call_model(prompt)
@@ -236,15 +237,11 @@ def compute_stats(runs: list[dict], accepted: list[dict], calls: list[dict] | No
 
 # ---------------------------------------------------------------- integration
 def load_components():
-    """Nối environment (Thịnh) và verifier (Quang) theo CONTRACT.md mục 2.
-    TODO(Mốc 2): chỉnh lại cho khớp tên thật trong src/environment.py và src/verifier.py."""
-    try:
-        import environment  # noqa: F401  (src/environment.py — Thịnh)
-        import verifier  # noqa: F401     (src/verifier.py — Quang)
-    except ImportError as exc:
-        raise SystemExit(f"Chưa tích hợp được environment/verifier ({exc}). Lệnh run/rescore cần cả hai.")
-    env = environment.Environment() if hasattr(environment, "Environment") else environment
-    return env, environment.build_prompt, verifier.verify
+    """Nối environment (Thịnh: src/environment.py) và verifier (Quang: src/verifier.py) theo CONTRACT.md mục 2."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from environment import ArithmeticEnvironment
+    from verifier import verify
+    return ArithmeticEnvironment(), verify
 
 
 # ---------------------------------------------------------------- CLI
@@ -325,19 +322,19 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if a.cmd == "run":
-        env, build_prompt, verify = load_components()
+        env, verify = load_components()
         call = make_model_caller(base_url=a.base_url, model=a.model, temperature=a.temperature,
                                  api_key_env=a.api_key_env, timeout=a.timeout)
         meta = {"model": a.model, "base_url": a.base_url, "temperature": a.temperature}
         n = run_batch(seeds=parse_seeds(a.seeds), attempts=a.attempts, runs_path=Path(a.runs),
-                      calls_path=Path(a.calls), env=env, build_prompt=build_prompt, call_model=call,
+                      calls_path=Path(a.calls), env=env, call_model=call,
                       verify=verify, call_meta=meta, sleep_s=a.sleep)
         print(f"wrote {n} new runs to {a.runs}")
         return 0
 
     if a.cmd == "rescore":
         _distinct(a.runs, a.out)
-        _, _, verify = load_components()
+        _, verify = load_components()
         write_jsonl(a.out, rescore(read_jsonl(a.runs), verify))
         print(f"rescored -> {a.out}")
         return 0

@@ -15,18 +15,27 @@ def rec(seed, answer, passed, reason="Đúng đáp án", expression=None, expect
 
 
 class FakeEnv:
+    """Cùng ngữ nghĩa với ArithmeticEnvironment: prompt() sau reset, step() đúng một lần mỗi reset."""
+
     def __init__(self):
         self.stepped = []
+        self.task = None
+        self.answered = False
 
     def reset(self, seed):
-        return {"seed": seed, "expression": "(17 + 8) * 3 - 14", "expected": 61}
+        self.task = {"seed": seed, "expression": "(17 + 8) * 3 - 14", "expected": 61}
+        self.answered = False
+        return dict(self.task)
+
+    def prompt(self):
+        return "Tính: " + self.task["expression"]
 
     def step(self, answer):
+        if self.answered:
+            raise RuntimeError("this task already has an answer; call reset")
+        self.answered = True
         self.stepped.append(answer)
-
-
-def fake_prompt(task):
-    return "Tính: " + task["expression"]
+        return answer
 
 
 def exact_verify(answer, expected):
@@ -52,7 +61,7 @@ def fake_model(*answers):
 def run(tmp_path, seeds, attempts, model, env=None, verify=exact_verify):
     return gd.run_batch(seeds=seeds, attempts=attempts, runs_path=tmp_path / "runs.jsonl",
                         calls_path=tmp_path / "calls.jsonl", env=env or FakeEnv(),
-                        build_prompt=fake_prompt, call_model=model, verify=verify,
+                        call_model=model, verify=verify,
                         call_meta={"model": "fake-model"}, sleep_s=0, log=lambda *_: None)
 
 
@@ -136,6 +145,24 @@ def test_rerun_tops_up_missing_attempts_without_overwriting(tmp_path):
 def test_verifier_non_bool_pass_stops_run(tmp_path):
     with pytest.raises(TypeError):
         run(tmp_path, [0], 1, fake_model("61"), verify=lambda a, e: {"pass": "yes", "reason": "?"})
+
+
+def test_pipeline_with_real_environment_and_verifier(tmp_path):
+    from environment import ArithmeticEnvironment
+    from verifier import verify
+    task = ArithmeticEnvironment().reset(3)
+    run(tmp_path, [3], 2, fake_model(str(task["expected"]), "61 hoặc 62"),
+        env=ArithmeticEnvironment(), verify=verify)
+    rows = gd.read_jsonl(tmp_path / "runs.jsonl")
+    assert [(r["pass"], r["reason"]) for r in rows] == [(True, "Đúng đáp án"), (False, "Sai định dạng")]
+    assert all(r["expression"] == task["expression"] and r["expected"] == task["expected"] for r in rows)
+
+
+def test_load_components_wires_team_modules():
+    env, verify = gd.load_components()
+    task = env.reset(0)
+    assert str(task["expected"]) not in env.prompt().split("\n", 1)[0]
+    assert verify(str(task["expected"]), task["expected"])["pass"] is True
 
 
 # ---------- rescore ----------
