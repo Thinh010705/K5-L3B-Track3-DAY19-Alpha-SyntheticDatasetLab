@@ -1,9 +1,5 @@
 # LAB 19 · Dataset từ environment của bạn
 
-> **Bài nộp của nhóm Alpha (L3B):** đọc [`submission/README.md`](submission/README.md) (README một trang: task, verifier, thử lừa, số liệu, giới hạn).
-> Code: [`src/`](src/), [`tests/`](tests/) · Dataset: [`data/`](data/) · Thành viên và đóng góp: [`TEAM.md`](TEAM.md).
-> Phần bên dưới là đề lab gốc.
-
 **Dựng một environment nhỏ có verifier, rồi dùng nó để sinh và lọc một dataset của riêng bạn.**
 
 Đề tài, công cụ, model, ngôn ngữ, cách làm: bạn chọn. Không có starter pack, không có bước bắt buộc.
