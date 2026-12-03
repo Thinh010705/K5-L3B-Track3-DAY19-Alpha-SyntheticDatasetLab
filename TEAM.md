@@ -78,5 +78,5 @@ Phần 2 — Dataset và README: sinh, chấm, lọc dữ liệu; ghi số liệ
 
 - Commit: `6b7c4bf` (pipeline + test), `c8961d0` (tích hợp), `fc50656` (pilot + chạy gemma), `e577fb2` (chạy chính thức qwen3) trên nhánh `quyen/dataset-pipeline-readme`.
 - Tính lại số sinh / giữ / loại: `python3 src/generate_dataset.py stats --calls data/calls.jsonl` (300 runs, 82 pass, 218 fail, 30 accepted, mọi `checks` true). Đếm độc lập: `wc -l < data/runs.jsonl`, `grep -c '"pass": true' data/runs.jsonl`, `wc -l < data/accepted.jsonl`.
-- Test: `python3 -m pytest -q tests/` (76 passed).
+- Test: `python3 -m pytest -q tests/` (37 passed).
 
