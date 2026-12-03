@@ -12,21 +12,20 @@ _(Lý do chọn và độ khó sau pilot: chưa viết)_
 
 | Mục | Giá trị |
 | --- | --- |
-| Model | _(chưa chạy — nhóm cần chốt: Gemini theo CONTRACT hay OpenRouter theo nhánh của Thịnh)_ |
-| Endpoint | chuẩn OpenAI chat completions, đổi bằng `--base-url` |
+| Model | _(chưa chạy — dự kiến `meta-llama/llama-3.1-8b-instruct` qua OpenRouter)_ |
+| Endpoint | OpenRouter, chuẩn OpenAI chat completions; `max_tokens` 256 |
 | temperature | _(chưa chạy)_ |
 | Ngày chạy | _(chưa chạy)_ |
 | Seed × lượt | _(chưa chạy)_ |
 
-Giới hạn tái lập: model qua API không bảo đảm cùng output khi chạy lại; tái lập được là **task** (từ seed) và **số liệu** (từ `data/runs.jsonl`).
+Giới hạn tái lập: model qua API (OpenRouter có thể định tuyến tới nhà cung cấp khác nhau) không bảo đảm cùng output khi chạy lại; tái lập được là **task** (từ seed) và **số liệu** (từ `data/runs.jsonl`).
 
 ## 3. Cách chạy
 
 ```bash
-export GEMINI_API_KEY=...                       # không ghi key vào repo
-# OpenRouter: thêm --base-url https://openrouter.ai/api/v1 --api-key-env OPENROUTER_API_KEY --model <id>
+export OPENROUTER_API_KEY=...                   # không ghi key vào repo
 python3 src/generate_dataset.py smoke           # gọi thử model 1 lần
-python3 src/generate_dataset.py run --seeds 0-9 --attempts 3 --sleep 4
+python3 src/generate_dataset.py run --seeds 0-9 --attempts 3
 python3 src/generate_dataset.py filter          # -> data/accepted.jsonl, data/rejected_examples.jsonl
 python3 src/generate_dataset.py stats --calls data/calls.jsonl
 python3 -m pytest -q tests/

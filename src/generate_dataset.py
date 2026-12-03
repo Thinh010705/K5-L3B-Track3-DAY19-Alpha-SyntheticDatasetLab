@@ -29,19 +29,21 @@ from typing import Any, Callable
 
 RUN_FIELDS = {"seed": int, "expression": str, "answer": str, "expected": int, "pass": bool, "reason": str}
 
-# Gemini Developer API qua endpoint tương thích OpenAI (CONTRACT.md mục 5).
-# Đổi sang model khác (vd. Ollama: --base-url http://localhost:11434/v1 --api-key-env "") bằng cờ/biến môi trường.
-DEFAULT_BASE_URL = os.environ.get("MODEL_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai")
-DEFAULT_MODEL = os.environ.get("MODEL_NAME", "gemini-3.5-flash-lite")
-DEFAULT_API_KEY_ENV = "GEMINI_API_KEY"
-DEFAULT_TEMPERATURE = 0.7
+# OpenRouter (cùng lựa chọn với code của Thịnh); temperature 0.8 và max_tokens 256 giữ như bản của Thịnh.
+# Đổi model/nhà cung cấp bằng cờ --base-url/--model/--api-key-env (vd. Ollama local: --api-key-env "").
+DEFAULT_BASE_URL = "https://openrouter.ai/api/v1"
+DEFAULT_MODEL = "meta-llama/llama-3.1-8b-instruct"
+DEFAULT_API_KEY_ENV = "OPENROUTER_API_KEY"
+DEFAULT_TEMPERATURE = 0.8
+MAX_TOKENS = 256
 
 DATA = Path("data")
 
 
 # ---------------------------------------------------------------- model adapter
 def build_chat_payload(prompt: str, *, model: str, temperature: float) -> dict:
-    return {"model": model, "messages": [{"role": "user", "content": prompt}], "temperature": temperature}
+    return {"model": model, "messages": [{"role": "user", "content": prompt}], "temperature": temperature,
+            "max_tokens": MAX_TOKENS}
 
 
 def parse_chat_response(body: dict) -> dict:

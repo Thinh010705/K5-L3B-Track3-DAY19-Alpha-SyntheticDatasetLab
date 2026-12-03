@@ -67,8 +67,14 @@ def run(tmp_path, seeds, attempts, model, env=None, verify=exact_verify):
 
 # ---------- model adapter ----------
 def test_chat_payload_has_model_message_and_temperature():
-    assert gd.build_chat_payload("hi", model="m", temperature=0.7) == {
-        "model": "m", "messages": [{"role": "user", "content": "hi"}], "temperature": 0.7}
+    assert gd.build_chat_payload("hi", model="m", temperature=0.8) == {
+        "model": "m", "messages": [{"role": "user", "content": "hi"}], "temperature": 0.8, "max_tokens": 256}
+
+
+def test_defaults_follow_team_choice_openrouter():
+    assert gd.DEFAULT_BASE_URL == "https://openrouter.ai/api/v1"
+    assert gd.DEFAULT_API_KEY_ENV == "OPENROUTER_API_KEY"
+    assert gd.DEFAULT_TEMPERATURE == 0.8
 
 
 def test_parse_chat_response_keeps_raw_text():
