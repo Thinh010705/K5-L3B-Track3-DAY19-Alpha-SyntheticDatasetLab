@@ -1,0 +1,30 @@
+{"seed": 0, "expression": "((((15 - 3) - 10) - 18) - 17)", "answer": "-1", "expected": -33, "pass": false, "reason": "Sai đáp án"}
+{"seed": 0, "expression": "((((15 - 3) - 10) - 18) - 17)", "answer": "-22", "expected": -33, "pass": false, "reason": "Sai đáp án"}
+{"seed": 0, "expression": "((((15 - 3) - 10) - 18) - 17)", "answer": "-3", "expected": -33, "pass": false, "reason": "Sai đáp án"}
+{"seed": 1, "expression": "(((20 - 4) - 10) - 5)", "answer": "6", "expected": 1, "pass": false, "reason": "Sai đáp án"}
+{"seed": 1, "expression": "(((20 - 4) - 10) - 5)", "answer": "((20 - 4) - 10) - 5\n= (16 - 10) - 5\n= 6 - 5\n= 1", "expected": 1, "pass": false, "reason": "Sai định dạng"}
+{"seed": 1, "expression": "(((20 - 4) - 10) - 5)", "answer": "(((20 - 4) - 10) - 5) = \n((16 - 10) - 5) = \n(6 - 5) = \n1", "expected": 1, "pass": false, "reason": "Sai định dạng"}
+{"seed": 2, "expression": "(((4 * 4) * 13) - 7)", "answer": "16", "expected": 201, "pass": false, "reason": "Sai đáp án"}
+{"seed": 2, "expression": "(((4 * 4) * 13) - 7)", "answer": "100", "expected": 201, "pass": false, "reason": "Sai đáp án"}
+{"seed": 2, "expression": "(((4 * 4) * 13) - 7)", "answer": "56", "expected": 201, "pass": false, "reason": "Sai đáp án"}
+{"seed": 3, "expression": "(((20 * 19) - 6) * 13)", "answer": "- ((20 * 19) - 6) = (380 - 6) = 374\n- (374 * 13) = 4862", "expected": 4862, "pass": false, "reason": "Sai định dạng"}
+{"seed": 3, "expression": "(((20 * 19) - 6) * 13)", "answer": "(20 * 19) = 380\n380 - 6 = 374\n374 * 13 = 4872", "expected": 4862, "pass": false, "reason": "Sai định dạng"}
+{"seed": 3, "expression": "(((20 * 19) - 6) * 13)", "answer": "(20 * 19) = 380\n380 - 6 = 374\n374 * 13 = 4862", "expected": 4862, "pass": false, "reason": "Sai định dạng"}
+{"seed": 4, "expression": "(((11 + 5) + 14) + 17)", "answer": "(((11 + 5) + 14) + 17)\n= ((16 + 14) + 17)\n= (30 + 17)\n= 47", "expected": 47, "pass": false, "reason": "Sai định dạng"}
+{"seed": 4, "expression": "(((11 + 5) + 14) + 17)", "answer": "49", "expected": 47, "pass": false, "reason": "Sai đáp án"}
+{"seed": 4, "expression": "(((11 + 5) + 14) + 17)", "answer": "31", "expected": 47, "pass": false, "reason": "Sai đáp án"}
+{"seed": 5, "expression": "(((((10 * 13) + 18) + 2) + 16) - 9)", "answer": "(((((10 * 13) + 18) + 2) + 16) - 9) = 169", "expected": 157, "pass": false, "reason": "Sai định dạng"}
+{"seed": 5, "expression": "(((((10 * 13) + 18) + 2) + 16) - 9)", "answer": "(((((10 * 13) + 18) + 2) + 16) - 9) \n= (((130 + 18) + 2) + 16) - 9 \n= ((148 + 2) + 16) - 9 \n= (150 + 16) - 9 \n= 166 - 9 \n= 157", "expected": 157, "pass": false, "reason": "Sai định dạng"}
+{"seed": 5, "expression": "(((((10 * 13) + 18) + 2) + 16) - 9)", "answer": "(((((10 * 13) + 18) + 2) + 16) - 9) \n= (130 + 18 + 2 + 16 - 9) \n= 157", "expected": 157, "pass": false, "reason": "Sai định dạng"}
+{"seed": 6, "expression": "(((((4 * 17) * 10) - 3) * 2) - 6)", "answer": "(((((4 * 17) * 10) - 3) * 2) - 6) = 722", "expected": 1348, "pass": false, "reason": "Sai định dạng"}
+{"seed": 6, "expression": "(((((4 * 17) * 10) - 3) * 2) - 6)", "answer": "184", "expected": 1348, "pass": false, "reason": "Sai đáp án"}
+{"seed": 6, "expression": "(((((4 * 17) * 10) - 3) * 2) - 6)", "answer": "(((((4 * 17) * 10) - 3) * 2) - 6) = 734", "expected": 1348, "pass": false, "reason": "Sai định dạng"}
+{"seed": 7, "expression": "((((6 + 14) - 3) * 4) + 19)", "answer": "28", "expected": 87, "pass": false, "reason": "Sai đáp án"}
+{"seed": 7, "expression": "((((6 + 14) - 3) * 4) + 19)", "answer": "((6 + 14) - 3) = 17\n17 * 4 = 68\n68 + 19 = 87", "expected": 87, "pass": false, "reason": "Sai định dạng"}
+{"seed": 7, "expression": "((((6 + 14) - 3) * 4) + 19)", "answer": "(((6 + 14) - 3) * 4) + 19\n= ((20 - 3) * 4) + 19\n= (17 * 4) + 19\n= 68 + 19\n= 87", "expected": 87, "pass": false, "reason": "Sai định dạng"}
+{"seed": 8, "expression": "(((13 * 14) + 6) + 8)", "answer": "((13 * 14) + 6) + 8\n= (182 + 6) + 8\n= 188 + 8\n= 196", "expected": 196, "pass": false, "reason": "Sai định dạng"}
+{"seed": 8, "expression": "(((13 * 14) + 6) + 8)", "answer": "((13 * 14) + 6) + 8 \n= (182 + 6) + 8 \n= 188 + 8 \n= 196", "expected": 196, "pass": false, "reason": "Sai định dạng"}
+{"seed": 8, "expression": "(((13 * 14) + 6) + 8)", "answer": "(((13 * 14) + 6) + 8) = \n(182 + 6) + 8 = \n188 + 8 = \n196", "expected": 196, "pass": false, "reason": "Sai định dạng"}
+{"seed": 9, "expression": "((((13 - 10) * 6) - 7) * 2)", "answer": "- 13 - 10 = 3\n- 3 * 6 = 18\n- 18 - 7 = 11\n- 11 * 2 = 22", "expected": 22, "pass": false, "reason": "Sai định dạng"}
+{"seed": 9, "expression": "((((13 - 10) * 6) - 7) * 2)", "answer": "(13 - 10) = 3\n3 * 6 = 18\n18 - 7 = 11\n11 * 2 = 22", "expected": 22, "pass": false, "reason": "Sai định dạng"}
+{"seed": 9, "expression": "((((13 - 10) * 6) - 7) * 2)", "answer": "14 * 6 - 7 * 2 \n84 - 14 \n70", "expected": 22, "pass": false, "reason": "Sai định dạng"}

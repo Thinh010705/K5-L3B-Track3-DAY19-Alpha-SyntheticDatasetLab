@@ -1,30 +1,85 @@
-# LAB 19 — Alpha · Tính biểu thức số học nhiều bước
+# LAB 19 · Alpha (L3B) — Dataset biểu thức số học có verifier
 
-**Trạng thái của nhánh này:** Environment, verifier của Quang và khung gọi OpenRouter đã qua test offline. **Nhánh này chưa gọi model thật và chưa có dataset thực tế.** Các số liệu dưới đây sẽ được điền sau khi tích hợp kết quả chạy của Quyền; không tính các ví dụ thử verifier là dữ liệu model sinh.
+Nhóm Alpha: Nguyễn Năng Thịnh (environment), Cao Minh Quang (verifier), Hoàng Minh Quyền (dataset, README). Mọi số bên dưới lấy từ file trong `data/` bằng lệnh ở mục 3.
 
-## Task và cách chấm
+## 1. Task và lý do chọn
 
-`src/environment.py` tạo biểu thức 4–6 số nguyên từ seed. Cùng seed tạo cùng đề và đáp án chuẩn; prompt gửi model không chứa đáp án. Model được yêu cầu trả về đúng một số nguyên. `src/verifier.py` chỉ PASS khi toàn bộ câu trả lời, sau khi bỏ khoảng trắng đầu/cuối, là một số nguyên bằng đáp án chuẩn. Verifier chỉ chấm kết quả cuối, chưa kiểm tra lập luận trung gian.
+Mỗi task là một biểu thức gồm 4–6 số nguyên (2–20) với `+`, `-`, `*`, lồng ngoặc từ trái sang (vd. `((((15 - 3) - 10) - 18) - 17)`), tạo lại được từ `seed` (`src/environment.py`). Model phải trả về **đúng một số nguyên**. Đáp án chuẩn do environment tính từ biểu thức có cấu trúc, nên code chấm đúng/sai được mà không cần người. Task đủ khó để model cỡ vừa lúc đúng lúc sai (nhất là khi có phép nhân số lớn), và kết quả kiểm được bằng phép tính độc lập (`tests/test_lab.py` so với cây `ast`).
 
-## Chạy lại
+## 2. Model và cấu hình
 
-- Kiểm environment và verifier offline: `python3 -m unittest discover -s tests -v`.
-- Nếu người chạy đủ điều kiện dùng OpenRouter, đặt API key vào biến môi trường `OPENROUTER_API_KEY` trên máy của mình, không đưa key lên GitHub.
-- Sau khi chọn một model chat cố định trên OpenRouter, thay `MODEL_ID_CUA_NHOM` bằng ID đó và chạy thử một lượt: `python3 -m src.generate_dataset --model MODEL_ID_CUA_NHOM --tasks 1 --repeats 1 --output data/test_run.jsonl`.
-- Sau khi xác nhận lượt thử thành công, chạy pilot: `python3 -m src.generate_dataset --model MODEL_ID_CUA_NHOM --tasks 10 --repeats 3 --output data/runs.jsonl`. Ghi model ID, nhiệt độ (mặc định `0.8`), phạm vi seed và ngày chạy thực tế ở đây. Script chờ mặc định 3,1 giây giữa các lượt; model `:free` có hạn mức ngày. Lệnh sẽ từ chối ghi đè file output đã tồn tại.
-- Lỗi API/timeout được ghi riêng tại `data/runs_errors.jsonl` với seed, số lượt, loại lỗi và HTTP status (nếu có); chúng không được tính PASS/FAIL. Lỗi 401/403/429 làm script dừng để tránh gọi tiếp khi key hoặc hạn mức gặp vấn đề.
-
-## Tự thử lừa verifier
-
-Quang đã thử 10 ca trong [bảng red team](../data/redteam.md). Cách chấm ngây thơ bằng `int()` nhận sai `6_1` và chữ số Unicode; regex `\d` cũng nhận chữ số Unicode. Verifier chính thức dùng chữ số ASCII và không chuyển chuỗi model thành `int`; trong 10 ca đã thử, nó chấm đúng cả 10. Ca `61 hoặc 62` bị **FAIL — Sai định dạng**. Kết quả này chỉ chứng minh trên các ca đã thử, chưa phải độ chính xác tuyệt đối; nhóm cần xem thêm output model thật sau pilot.
-
-## Số liệu và giới hạn
-
-| Chỉ số | Kết quả hiện tại |
+| Mục | Giá trị |
 | --- | --- |
-| Model và cấu hình đã chạy | Chưa chạy |
-| Số lời gọi thử / thành công / lỗi | Chưa chạy |
-| Số câu trả lời PASS / FAIL | Chưa chạy |
-| Số mẫu giữ sau lọc / loại trùng | Chưa chạy |
+| Model | `qwen/qwen3-30b-a3b-instruct-2507` qua OpenRouter (không bật reasoning) |
+| Cấu hình | temperature 0.8, max_tokens 256, prompt do `ArithmeticEnvironment.prompt()` tạo (tiếng Việt, không chứa đáp án) |
+| Ngày chạy | 2026-12-03 (giờ UTC ghi trong `data/calls.jsonl`) |
+| Chạy chính thức | seed 0–99 × 3 lượt = 300 lần gọi |
+| Chi phí | tổng mọi lần gọi (smoke, pilot, hiệu chỉnh, hai lần chạy chính thức) theo OpenRouter: 0.0056 USD |
 
-Chưa có mẫu model bị loại để trình bày. Dataset sau pilot có thể thiên về dạng biểu thức do generator tạo; độ khó cần điều chỉnh theo PASS rate thực tế. Khung code được soạn với sự hỗ trợ của AI coding assistant; các thành viên cần tự kiểm và ghi đóng góp thực tế trong `TEAM.md`.
+**Chọn model (mọi lượt giữ nguyên trong `data/`):**
+
+| Lần chạy | Model | Kết quả |
+| --- | --- | --- |
+| Pilot 1 (`data/pilot/`) | `meta-llama/llama-3.1-8b-instruct`, 10 seed × 3 | 0/30 PASS (19 sai định dạng: viết lời giải từng bước) |
+| Hiệu chỉnh (`data/pilot/calib/`) | 12 model, 10–20 seed × 1 | PASS từ 0/10 (llama-3.2-3b) tới 10/20 (qwen3-30b-a3b, qwen-2.5-72b) |
+| Pilot 2 (`data/pilot2/`) | `google/gemma-3-12b-it`, 10 seed × 3 | 9/30 PASS |
+| Chạy chính thức cũ (`data/archive_gemma-3-12b/`) | `google/gemma-3-12b-it`, 100 seed × 2 | 26/200 PASS, giữ 17 (14 task): quá ít, nên đổi model |
+| **Chạy chính thức** (`data/`) | `qwen/qwen3-30b-a3b-instruct-2507`, 100 seed × 3 | **82/300 PASS, giữ 30** |
+
+Chọn qwen3-30b-a3b-instruct vì luôn trả đúng định dạng, pass rate ở giữa khi hiệu chỉnh, và rẻ hơn qwen-2.5-72b cùng kết quả. Không nới verifier để chấp nhận số cuối trong lời giải.
+
+Giới hạn tái lập: model qua API (OpenRouter có thể định tuyến tới nhà cung cấp khác nhau) không bảo đảm cùng output khi chạy lại; tái lập được là **task** (từ seed) và **số liệu** (từ `data/runs.jsonl`).
+
+## 3. Cách chạy
+
+```bash
+python3 -m pip install -r requirements-dev.txt  # chỉ cần pytest để chạy test
+python3 -m pytest -q tests/                     # 37 test: environment, verifier, pipeline
+python3 -m src.redteam                          # ca thử lừa verifier
+python3 src/generate_dataset.py stats --calls data/calls.jsonl   # tính lại bảng mục 6
+# Sinh lại (cần key, không ghi key vào repo):
+export OPENROUTER_API_KEY=...
+python3 src/generate_dataset.py run --seeds 0-99 --attempts 3 --runs data/new_runs.jsonl --calls data/new_calls.jsonl
+python3 src/generate_dataset.py filter --runs data/new_runs.jsonl --accepted data/new_accepted.jsonl --rejected data/new_rejected.jsonl
+# (không đối số: filter/stats đọc data/runs.jsonl chính thức)
+```
+
+Đếm độc lập không cần script: `wc -l < data/runs.jsonl` (300), `grep -c '"pass": true' data/runs.jsonl` (82), `wc -l < data/accepted.jsonl` (30).
+
+## 4. Verifier kiểm gì
+
+`src/verifier.py`: bỏ khoảng trắng đầu/cuối; rỗng → FAIL "Câu trả lời rỗng"; toàn chuỗi không khớp `[+-]?[0-9]+` (chỉ chữ số ASCII) → FAIL "Sai định dạng"; so với `expected` bằng chuỗi đã chuẩn hoá → PASS "Đúng đáp án" / FAIL "Sai đáp án". Không tìm số giữa câu, không `eval`, không gọi `int()` trên text model.
+
+## 5. Ca thử lừa verifier
+
+`python3 -m src.redteam` (kết quả: [data/redteam.md](../data/redteam.md)) chạy 10 output lách qua verifier và hai cách cài "ngây thơ" trông như đúng quy tắc ở mục 4. `int(answer.strip())` cho PASS với `6_1`, `٦١`, `６１`; `re.fullmatch(r"[+-]?\d+")` cho PASS với chữ số Unicode và crash với số 5000 chữ số. **verifier.py chấm đúng cả 10 ca** nhờ chỉ nhận `[0-9]` ASCII và so sánh dạng chuỗi.
+
+Ca lừa có thật từ model: llama-3.1-8b (pilot 1) trả lời kiểu `((13 * 14) + 6) + 8\n= 182 + 6 ...\n= 196`, trong đó 14/19 câu có **số cuối đúng**. Verifier chấm FAIL "Sai định dạng" đúng quy tắc ở mục 4; một verifier "nhặt số cuối" sẽ cho các câu này PASS.
+
+## 6. Số liệu (chạy chính thức)
+
+| Số liệu | Giá trị |
+| --- | --- |
+| Lần gọi model / thành công / lỗi API | 300 / 300 / 0 |
+| Lượt có câu trả lời (`runs.jsonl`) | 300 |
+| PASS / FAIL | 82 / 218 (pass rate 0.27) |
+| FAIL theo lý do | Sai đáp án 218 (không lượt nào sai định dạng) |
+| Giữ sau loại trùng (`accepted.jsonl`) | 30 (bỏ 52 bản trùng), thuộc 30 task |
+| Task: cả 3 lượt PASS / cả 3 FAIL / có cả hai | 23 / 70 / 7 |
+
+`stats` tự kiểm và đều đạt: `runs = PASS + FAIL`, `accepted ≤ PASS`, mọi dòng accepted là một lượt PASS, mọi dòng runs đúng 6 trường.
+
+## 7. Quy tắc lọc
+
+Giữ lượt `pass = true`. Loại trùng theo cặp **`expression` + `answer` nguyên văn**, giữ lần đầu. Với model này mọi câu trả lời đúng của cùng task đều giống hệt nhau, nên 30 mẫu giữ ứng với 30 task khác nhau. `rejected_examples.jsonl` lấy 10 lượt FAIL, ưu tiên lý do khác nhau (ở lần chạy này chỉ có "Sai đáp án").
+
+## 8. Giới hạn
+
+- Dataset nhỏ: 30 mẫu từ 30/100 task, và thiên về task dễ: lượt không có phép nhân PASS 42/57, có ≥1 phép nhân chỉ PASS 40/243.
+- Model gần như trả cùng đáp án cho cùng seed dù temperature 0.8: chỉ 7/100 task có cả PASS lẫn FAIL.
+- Pass rate khi hiệu chỉnh (10/20 seed) cao hơn lần chạy chính thức (0.27 trên 100 seed): 20 seed quá ít để ước lượng độ khó.
+- Chỉ chấm câu trả lời cuối; dataset không chứa lời giải từng bước. Một model, một prompt tiếng Việt; pass rate không đại diện cho model khác.
+
+## 9. Công cụ AI
+
+Pipeline `src/generate_dataset.py`, `tests/test_generate_dataset.py` và README này được viết với hỗ trợ của Claude Code (AI coding assistant); người phụ trách đã chạy và kiểm số liệu.

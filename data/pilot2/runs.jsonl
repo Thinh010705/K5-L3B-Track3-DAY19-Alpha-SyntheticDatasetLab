@@ -1,0 +1,30 @@
+{"seed": 0, "expression": "((((15 - 3) - 10) - 18) - 17)", "answer": "-33", "expected": -33, "pass": true, "reason": "Đúng đáp án"}
+{"seed": 0, "expression": "((((15 - 3) - 10) - 18) - 17)", "answer": "-33", "expected": -33, "pass": true, "reason": "Đúng đáp án"}
+{"seed": 0, "expression": "((((15 - 3) - 10) - 18) - 17)", "answer": "-33", "expected": -33, "pass": true, "reason": "Đúng đáp án"}
+{"seed": 1, "expression": "(((20 - 4) - 10) - 5)", "answer": "1", "expected": 1, "pass": true, "reason": "Đúng đáp án"}
+{"seed": 1, "expression": "(((20 - 4) - 10) - 5)", "answer": "1", "expected": 1, "pass": true, "reason": "Đúng đáp án"}
+{"seed": 1, "expression": "(((20 - 4) - 10) - 5)", "answer": "1", "expected": 1, "pass": true, "reason": "Đúng đáp án"}
+{"seed": 2, "expression": "(((4 * 4) * 13) - 7)", "answer": "205\n", "expected": 201, "pass": false, "reason": "Sai đáp án"}
+{"seed": 2, "expression": "(((4 * 4) * 13) - 7)", "answer": "205\n", "expected": 201, "pass": false, "reason": "Sai đáp án"}
+{"seed": 2, "expression": "(((4 * 4) * 13) - 7)", "answer": "205\n", "expected": 201, "pass": false, "reason": "Sai đáp án"}
+{"seed": 3, "expression": "(((20 * 19) - 6) * 13)", "answer": "5984", "expected": 4862, "pass": false, "reason": "Sai đáp án"}
+{"seed": 3, "expression": "(((20 * 19) - 6) * 13)", "answer": "5878", "expected": 4862, "pass": false, "reason": "Sai đáp án"}
+{"seed": 3, "expression": "(((20 * 19) - 6) * 13)", "answer": "5036", "expected": 4862, "pass": false, "reason": "Sai đáp án"}
+{"seed": 4, "expression": "(((11 + 5) + 14) + 17)", "answer": "47\n", "expected": 47, "pass": true, "reason": "Đúng đáp án"}
+{"seed": 4, "expression": "(((11 + 5) + 14) + 17)", "answer": "47\n", "expected": 47, "pass": true, "reason": "Đúng đáp án"}
+{"seed": 4, "expression": "(((11 + 5) + 14) + 17)", "answer": "47\n", "expected": 47, "pass": true, "reason": "Đúng đáp án"}
+{"seed": 5, "expression": "(((((10 * 13) + 18) + 2) + 16) - 9)", "answer": "209", "expected": 157, "pass": false, "reason": "Sai đáp án"}
+{"seed": 5, "expression": "(((((10 * 13) + 18) + 2) + 16) - 9)", "answer": "209\n", "expected": 157, "pass": false, "reason": "Sai đáp án"}
+{"seed": 5, "expression": "(((((10 * 13) + 18) + 2) + 16) - 9)", "answer": "209", "expected": 157, "pass": false, "reason": "Sai đáp án"}
+{"seed": 6, "expression": "(((((4 * 17) * 10) - 3) * 2) - 6)", "answer": "13666", "expected": 1348, "pass": false, "reason": "Sai đáp án"}
+{"seed": 6, "expression": "(((((4 * 17) * 10) - 3) * 2) - 6)", "answer": "13666", "expected": 1348, "pass": false, "reason": "Sai đáp án"}
+{"seed": 6, "expression": "(((((4 * 17) * 10) - 3) * 2) - 6)", "answer": "13666", "expected": 1348, "pass": false, "reason": "Sai đáp án"}
+{"seed": 7, "expression": "((((6 + 14) - 3) * 4) + 19)", "answer": "83\n", "expected": 87, "pass": false, "reason": "Sai đáp án"}
+{"seed": 7, "expression": "((((6 + 14) - 3) * 4) + 19)", "answer": "95", "expected": 87, "pass": false, "reason": "Sai đáp án"}
+{"seed": 7, "expression": "((((6 + 14) - 3) * 4) + 19)", "answer": "95\n", "expected": 87, "pass": false, "reason": "Sai đáp án"}
+{"seed": 8, "expression": "(((13 * 14) + 6) + 8)", "answer": "220\n", "expected": 196, "pass": false, "reason": "Sai đáp án"}
+{"seed": 8, "expression": "(((13 * 14) + 6) + 8)", "answer": "220\n", "expected": 196, "pass": false, "reason": "Sai đáp án"}
+{"seed": 8, "expression": "(((13 * 14) + 6) + 8)", "answer": "220\n", "expected": 196, "pass": false, "reason": "Sai đáp án"}
+{"seed": 9, "expression": "((((13 - 10) * 6) - 7) * 2)", "answer": "26", "expected": 22, "pass": false, "reason": "Sai đáp án"}
+{"seed": 9, "expression": "((((13 - 10) * 6) - 7) * 2)", "answer": "26", "expected": 22, "pass": false, "reason": "Sai đáp án"}
+{"seed": 9, "expression": "((((13 - 10) * 6) - 7) * 2)", "answer": "26", "expected": 22, "pass": false, "reason": "Sai đáp án"}

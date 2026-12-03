@@ -63,12 +63,20 @@ Chưa cập nhật; thành viên tự ghi đường dẫn file hoặc mã commit
 
 ### Phần việc phụ trách
 
-Phần 2 — Dataset và README: sinh, chấm, lọc dữ liệu; ghi số liệu, mẫu bị loại và giới hạn còn thiếu. File phụ trách: chưa cập nhật.
+Phần 2 — Dataset và README: sinh, chấm, lọc dữ liệu; ghi số liệu, mẫu bị loại và giới hạn còn thiếu. File phụ trách: `src/generate_dataset.py`, `tests/test_generate_dataset.py`, `data/` (runs, calls, accepted, rejected_examples, pilot, archive), `submission/README.md`. Tích hợp nhánh environment (Thịnh) và verifier (Quang) vào nhánh `quyen/dataset-pipeline-readme`.
 
 ### Đóng góp cụ thể
 
-Chưa cập nhật; thành viên tự ghi số lượt sinh, số giữ, lý do loại và nội dung README sau khi thực hiện.
+- Viết pipeline `src/generate_dataset.py` với các lệnh `smoke` (gọi thử model), `run` (reset → model → step → verify → ghi `data/runs.jsonl`, chỉ ghi thêm, chạy lại thì bù lượt thiếu), `rescore`, `filter`, `stats` (đếm lại và kiểm `runs = PASS + FAIL`, `accepted ≤ PASS`, schema 6 trường). Lỗi API/timeout ghi riêng vào `data/calls.jsonl`, không bao giờ tính là PASS. 25 test trong `tests/test_generate_dataset.py`.
+- Tích hợp: gộp nhánh của Thịnh và Quang; giữ `verifier.py` của Quang theo phân công; sửa pipeline để gọi `reset()` mỗi lượt vì `step()` chỉ nhận một câu trả lời.
+- Chọn model qua pilot: `llama-3.1-8b-instruct` 0/30 PASS (19 lượt sai định dạng vì viết lời giải), hiệu chỉnh 12 model, chạy `gemma-3-12b-it` 100 seed × 2 (26/200 PASS, lưu ở `data/archive_gemma-3-12b/`), rồi chọn `qwen/qwen3-30b-a3b-instruct-2507`.
+- Dataset chính thức: sinh **300** lượt (100 seed × 3), **82 PASS / 218 FAIL**, giữ **30** mẫu sau loại trùng theo `expression` + `answer` nguyên văn (bỏ 52 bản trùng). Lý do loại: toàn bộ 218 lượt FAIL là "Sai đáp án". Tổng chi phí API 0.0056 USD.
+- Viết `submission/README.md`: task, model/cấu hình, cách chạy, verifier, ca thử lừa (gồm ca thật từ model: lời giải có số cuối đúng vẫn bị FAIL "Sai định dạng"), số liệu, quy tắc lọc, giới hạn.
+- Dùng AI coding assistant (Claude Code) để viết code, test và README; tôi chạy lại và kiểm số liệu. Đã ghi trong README.
 
 ### Bằng chứng
 
-Chưa cập nhật; thành viên tự ghi đường dẫn file hoặc mã commit và lệnh tính lại số sinh, số giữ, số loại.
+- Commit: `6b7c4bf` (pipeline + test), `c8961d0` (tích hợp), `fc50656` (pilot + chạy gemma), `e577fb2` (chạy chính thức qwen3) trên nhánh `quyen/dataset-pipeline-readme`.
+- Tính lại số sinh / giữ / loại: `python3 src/generate_dataset.py stats --calls data/calls.jsonl` (300 runs, 82 pass, 218 fail, 30 accepted, mọi `checks` true). Đếm độc lập: `wc -l < data/runs.jsonl`, `grep -c '"pass": true' data/runs.jsonl`, `wc -l < data/accepted.jsonl`.
+- Test: `python3 -m pytest -q tests/` (37 passed).
+

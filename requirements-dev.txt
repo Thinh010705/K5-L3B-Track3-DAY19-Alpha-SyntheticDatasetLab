@@ -1,0 +1,2 @@
+# Chỉ cần để chạy test; code chính chỉ dùng thư viện chuẩn Python.
+pytest==8.4.2

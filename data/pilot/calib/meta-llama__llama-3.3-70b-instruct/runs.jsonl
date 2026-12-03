@@ -1,0 +1,20 @@
+{"seed": 0, "expression": "((((15 - 3) - 10) - 18) - 17)", "answer": "-33", "expected": -33, "pass": true, "reason": "Đúng đáp án"}
+{"seed": 1, "expression": "(((20 - 4) - 10) - 5)", "answer": "1", "expected": 1, "pass": true, "reason": "Đúng đáp án"}
+{"seed": 2, "expression": "(((4 * 4) * 13) - 7)", "answer": "(((4 * 4) * 13) - 7) = ((16 * 13) - 7) = (208 - 7) = 201", "expected": 201, "pass": false, "reason": "Sai định dạng"}
+{"seed": 3, "expression": "(((20 * 19) - 6) * 13)", "answer": "(((20 * 19) - 6) * 13) = ((380 - 6) * 13) = (374 * 13) = 4862", "expected": 4862, "pass": false, "reason": "Sai định dạng"}
+{"seed": 4, "expression": "(((11 + 5) + 14) + 17)", "answer": "47", "expected": 47, "pass": true, "reason": "Đúng đáp án"}
+{"seed": 5, "expression": "(((((10 * 13) + 18) + 2) + 16) - 9)", "answer": "210", "expected": 157, "pass": false, "reason": "Sai đáp án"}
+{"seed": 6, "expression": "(((((4 * 17) * 10) - 3) * 2) - 6)", "answer": "Để tính giá trị biểu thức, ta thực hiện các bước sau:\n\n1. 4 * 17 = 68\n2. 68 * 10 = 680\n3. 680 - 3 = 677\n4. 677 * 2 = 1354\n5. 1354 - 6 = 1348\n\nVậy giá trị biểu thức là 1348.", "expected": 1348, "pass": false, "reason": "Sai định dạng"}
+{"seed": 7, "expression": "((((6 + 14) - 3) * 4) + 19)", "answer": "(((20 - 3) * 4) + 19) = ((17 * 4) + 19) = (68 + 19) = 87", "expected": 87, "pass": false, "reason": "Sai định dạng"}
+{"seed": 8, "expression": "(((13 * 14) + 6) + 8)", "answer": "(((13 * 14) + 6) + 8) = ((182 + 6) + 8) = (188 + 8) = 196", "expected": 196, "pass": false, "reason": "Sai định dạng"}
+{"seed": 9, "expression": "((((13 - 10) * 6) - 7) * 2)", "answer": "13 - 10 = 3\n3 * 6 = 18\n18 - 7 = 11\n11 * 2 = 22", "expected": 22, "pass": false, "reason": "Sai định dạng"}
+{"seed": 10, "expression": "(((((3 - 15) - 17) - 20) * 2) + 8)", "answer": "(((((3 - 15) - 17) - 20) * 2) + 8) = ((((-12) - 17) - 20) * 2) + 8 = (((-29) - 20) * 2) + 8 = ((-49) * 2) + 8 = -98 + 8 = -90", "expected": -90, "pass": false, "reason": "Sai định dạng"}
+{"seed": 11, "expression": "((((19 + 16) + 16) * 18) - 20)", "answer": "((((19 + 16) + 16) * 18) - 20) = (((35 + 16) * 18) - 20) = ((51 * 18) - 20) = (918 - 20) = 898", "expected": 898, "pass": false, "reason": "Sai định dạng"}
+{"seed": 12, "expression": "((((10 + 18) - 13) - 6) - 14)", "answer": "-5", "expected": -5, "pass": true, "reason": "Đúng đáp án"}
+{"seed": 13, "expression": "((((11 * 7) * 9) + 6) + 9)", "answer": "(((11 * 7) * 9) + 6) + 9 = ((77 * 9) + 6) + 9 = (693 + 6) + 9 = 699 + 9 = 708", "expected": 708, "pass": false, "reason": "Sai định dạng"}
+{"seed": 14, "expression": "(((18 - 9) * 10) + 10)", "answer": "(((18 - 9) * 10) + 10) = ((9 * 10) + 10) = (90 + 10) = 100", "expected": 100, "pass": false, "reason": "Sai định dạng"}
+{"seed": 15, "expression": "(((2 + 18) + 3) + 7)", "answer": "30", "expected": 30, "pass": true, "reason": "Đúng đáp án"}
+{"seed": 16, "expression": "((((17 - 17) + 11) - 15) * 9)", "answer": "0", "expected": -36, "pass": false, "reason": "Sai đáp án"}
+{"seed": 17, "expression": "(((((15 * 11) - 13) + 11) + 7) + 19)", "answer": "Để tính giá trị biểu thức, ta thực hiện các bước theo thứ tự như sau:\n\n1. 15 * 11 = 165\n2. 165 - 13 = 152\n3. 152 + 11 = 163\n4. 163 + 7 = 170\n5. 170 + 19 = 189\n\nVậy giá trị biểu thức là 189.", "expected": 189, "pass": false, "reason": "Sai định dạng"}
+{"seed": 18, "expression": "(((5 + 16) - 12) * 9)", "answer": "(((5 + 16) - 12) * 9) = ((21 - 12) * 9) = (9 * 9) = 81", "expected": 81, "pass": false, "reason": "Sai định dạng"}
+{"seed": 19, "expression": "(((((3 - 18) * 5) - 18) * 8) + 14)", "answer": "Để tính giá trị biểu thức, ta thực hiện theo thứ tự các phép toán như sau:\n\n1. Trong ngoặc đầu tiên: 3 - 18 = -15\n2. Tiếp theo, nhân -15 với 5: -15 * 5 = -75\n3. Tiếp theo, trừ 18: -75 - 18 = -93\n4. Sau đó, nhân -93 với 8: -93 * 8 = -744\n5. Cuối cùng, cộng 14: -744 + 14 = -730\n\nVậy giá trị biểu thức là -730.", "expected": -730, "pass": false, "reason": "Sai định dạng"}

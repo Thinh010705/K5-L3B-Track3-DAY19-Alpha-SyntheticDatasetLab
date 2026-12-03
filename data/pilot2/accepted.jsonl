@@ -1,0 +1,3 @@
+{"seed": 0, "expression": "((((15 - 3) - 10) - 18) - 17)", "answer": "-33", "expected": -33, "pass": true, "reason": "Đúng đáp án"}
+{"seed": 1, "expression": "(((20 - 4) - 10) - 5)", "answer": "1", "expected": 1, "pass": true, "reason": "Đúng đáp án"}
+{"seed": 4, "expression": "(((11 + 5) + 14) + 17)", "answer": "47\n", "expected": 47, "pass": true, "reason": "Đúng đáp án"}
