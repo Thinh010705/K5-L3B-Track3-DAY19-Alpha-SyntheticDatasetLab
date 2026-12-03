@@ -46,7 +46,7 @@ Phần 1 — Environment: tạo task biểu thức số học, `reset(seed)`, `s
 ### Bằng chứng
 
 - File: `src/environment.py`, `tests/test_lab.py` (các ca `EnvironmentTests`); commit `167e92d` và PR #2.
-- Chạy lại ngày 2026-12-03 (Codex kiểm tra độc lập, không gọi lại API): `python3 -m pytest -q tests/` → **37 passed**; `python3 -m src.redteam` → verifier chấm đúng **10/10** ca; `python3 src/generate_dataset.py stats --calls data/calls.jsonl` → **300 runs, 82 PASS, 218 FAIL, 30 accepted, mọi kiểm tra nhất quán đều đúng**. Đếm độc lập bằng `wc`/`grep` cũng cho 300 / 82 / 30. Riêng `EnvironmentTests` kiểm 20 seed, so đáp án với cây `ast` và xác nhận prompt không lộ `expected`.
+- Chạy lại: `python3 -m pytest -q tests/` → **37 passed**; `python3 -m src.redteam` → verifier chấm đúng **10/10** ca; `python3 src/generate_dataset.py stats --calls data/calls.jsonl` → **300 runs, 82 PASS, 218 FAIL, 30 accepted, mọi kiểm tra nhất quán đều đúng**. Đếm độc lập bằng `wc`/`grep` cũng cho 300 / 82 / 30. Riêng `EnvironmentTests` kiểm 20 seed, so đáp án với cây `ast` và xác nhận prompt không lộ `expected`.
 
 ## Cao Minh Quang - 2A202603906
 
