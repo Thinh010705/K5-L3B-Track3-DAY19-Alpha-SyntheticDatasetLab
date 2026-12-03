@@ -35,15 +35,18 @@ Mỗi thành viên tự viết một mục bên dưới (chép mẫu, đổi ti�
 
 ### Phần việc phụ trách
 
-Phần 1 — Environment: task, `reset` / action / `step`, chỗ model làm việc. File phụ trách: chưa cập nhật.
+Phần 1 — Environment: tạo task biểu thức số học, `reset(seed)`, `step(answer)` và prompt cho model. File phụ trách: `src/environment.py`; kiểm tra môi trường trong `tests/test_lab.py`.
 
 ### Đóng góp cụ thể
 
-Chưa cập nhật; thành viên tự ghi sau khi thực hiện.
+- Tạo biểu thức gồm 4–6 số nguyên với `+`, `-`, `*` và ngoặc; cùng seed cho cùng biểu thức và đáp án chuẩn. Tính đáp án trong environment và chỉ gửi biểu thức cho model, không gửi `expected`.
+- Cài `reset(seed)` để khởi tạo task và `step(answer)` để giữ nguyên văn câu trả lời một lượt. Phối hợp tích hợp với verifier của Quang và pipeline/dataset của Quyền qua PR #2 và PR #3.
+- Soạn environment và test; đã kiểm tra lại bằng test trong repo.
 
 ### Bằng chứng
 
-Chưa cập nhật; thành viên tự ghi đường dẫn file hoặc mã commit và cách chạy lại.
+- File: `src/environment.py`, `tests/test_lab.py` (các ca `EnvironmentTests`); commit `167e92d` và PR #2.
+- Chạy lại: `python3 -m pytest -q tests/` → **37 passed**; `python3 -m src.redteam` → verifier chấm đúng **10/10** ca; `python3 src/generate_dataset.py stats --calls data/calls.jsonl` → **300 runs, 82 PASS, 218 FAIL, 30 accepted, mọi kiểm tra nhất quán đều đúng**. Đếm độc lập bằng `wc`/`grep` cũng cho 300 / 82 / 30. Riêng `EnvironmentTests` kiểm 20 seed, so đáp án với cây `ast` và xác nhận prompt không lộ `expected`.
 
 ## Cao Minh Quang - 2A202603906
 
