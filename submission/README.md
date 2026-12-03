@@ -1,6 +1,6 @@
 # LAB 19 — Alpha · Tính biểu thức số học nhiều bước
 
-**Trạng thái:** Environment, test offline và khung gọi OpenRouter đã chạy. Verifier chính thức và báo cáo red team do Quang phụ trách ở PR #1; phần tích hợp đang chờ PR đó. **Chưa gọi model thật, chưa có dataset thực tế.** Các số liệu dưới đây sẽ được điền sau khi Quyền chạy API; không tính các ví dụ thử verifier là dữ liệu model sinh.
+**Trạng thái của nhánh này:** Environment, verifier của Quang và khung gọi OpenRouter đã qua test offline. **Nhánh này chưa gọi model thật và chưa có dataset thực tế.** Các số liệu dưới đây sẽ được điền sau khi tích hợp kết quả chạy của Quyền; không tính các ví dụ thử verifier là dữ liệu model sinh.
 
 ## Task và cách chấm
 
@@ -16,7 +16,7 @@
 
 ## Tự thử lừa verifier
 
-Ca kiểm tra sơ bộ: với đáp án chuẩn `61`, output `61 hoặc 62` bị chấm **FAIL — Sai định dạng**. Các ca `Đáp án là 61`, `61\n62` và `61.0` cũng bị loại trong `tests/test_lab.py`. Quang sẽ thay phần này bằng kết quả red team chính thức của PR #1, gồm các ca `int()` và `\d` bị lách. Nhóm cần xem thêm output model thật sau pilot.
+Quang đã thử 10 ca trong [bảng red team](../data/redteam.md). Cách chấm ngây thơ bằng `int()` nhận sai `6_1` và chữ số Unicode; regex `\d` cũng nhận chữ số Unicode. Verifier chính thức dùng chữ số ASCII và không chuyển chuỗi model thành `int`; trong 10 ca đã thử, nó chấm đúng cả 10. Ca `61 hoặc 62` bị **FAIL — Sai định dạng**. Kết quả này chỉ chứng minh trên các ca đã thử, chưa phải độ chính xác tuyệt đối; nhóm cần xem thêm output model thật sau pilot.
 
 ## Số liệu và giới hạn
 
