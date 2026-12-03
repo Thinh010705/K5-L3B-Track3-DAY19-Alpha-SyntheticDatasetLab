@@ -8,7 +8,7 @@ Hai phần: **environment** (task + verifier) và **dataset** (sinh → chấm �
 
 - Tên nhóm (`TenNhom`, không dấu, không khoảng trắng): Alpha
 - Lớp: L3B
-- Nơi nộp (repo, notebook hoặc thư mục; hình thức tự do, miễn người khác mở ra và hiểu được): https://github.com/Thinh010705/K5-L3B-Track3-DAY19-Alpha-SyntheticDatasetLab — README bài nộp: [submission/README.md](submission/README.md)
+- Nơi nộp (repo, notebook hoặc thư mục; hình thức tự do, miễn người khác mở ra và hiểu được): https://github.com/Thinh010705/K5-L3B-Track3-DAY19-Alpha-SyntheticDatasetLab — README nộp: [`submission/README.md`](submission/README.md); dataset trong [`data/`](data/); code trong [`src/`](src/) và [`tests/`](tests/).
 - Task nhóm chọn: Tính giá trị biểu thức số học nhiều bước (4–6 số nguyên, phép `+`, `-`, `×` và ngoặc; model trả lời một số nguyên).
 
 ## Thành viên
@@ -52,15 +52,23 @@ Phần 1 — Environment: tạo task biểu thức số học, `reset(seed)`, `s
 
 ### Phần việc phụ trách
 
-Phần 1 — Verifier: code trả PASS hoặc FAIL kèm lý do; thử một ca lừa verifier. File phụ trách: chưa cập nhật.
+Phần 1 — Verifier: code trả PASS hoặc FAIL kèm lý do; thử lừa verifier. File phụ trách: `src/verifier.py`, `tests/test_verifier.py`, `src/redteam.py`, `data/redteam.md`, `data/test_verifier_output.txt`.
 
 ### Đóng góp cụ thể
 
-Chưa cập nhật; thành viên tự ghi điều kiện kiểm, ca đã thử lừa, kết quả và cách vá nếu lách được.
+- **Verifier kiểm gì** (`src/verifier.py`, `verify(answer, expected) -> {"pass", "reason"}`): bỏ khoảng trắng đầu/cuối; rỗng → FAIL "Câu trả lời rỗng"; toàn chuỗi không khớp `[+-]?[0-9]+` (chỉ chữ số ASCII) → FAIL "Sai định dạng"; so dạng chuỗi đã chuẩn hoá (bỏ `+`, bỏ số 0 đầu) với `expected` → PASS "Đúng đáp án" / FAIL "Sai đáp án". Không tìm số giữa câu, không `eval`, không gọi `int()` trên text model. `answer` không phải chuỗi (vd. `None`) → FAIL; `expected` sai kiểu → `TypeError`.
+- **Ca đã thử lừa** (`src/redteam.py`, kết quả ở `data/redteam.md`): 10 output so với hai cách cài "ngây thơ" trông như đúng quy tắc. `int(answer.strip())` cho PASS `6_1`, `٦١`, `６１` (đáp án 61); regex `\d` cho PASS chữ số Unicode và crash `ValueError` với số 5000 chữ số. Vá: chỉ nhận `[0-9]` ASCII bằng `re.fullmatch`, so sánh dạng chuỗi thay vì `int()`. `verifier.py` chấm đúng 10/10 ca. Kiểm test bắt được lỗi: cố ý đổi `[0-9]` thành `\d` thì test báo FAIL đúng 2 ca chữ số Unicode. Các ca này là chuỗi tự nghĩ ra, không phải output model.
+- **Rà trên dữ liệu thật:** chấm lại toàn bộ 760 lượt trong 16 file `runs.jsonl` (pilot, hiệu chỉnh, archive gemma, chạy chính thức) bằng verifier v1: 0 lượt lệch, nên không đổi `VERIFIER_VERSION`. Ca lách thật từ model: ở pilot 1, llama-3.1-8b viết lời giải và 14/19 câu "Sai định dạng" có số cuối đúng; verifier chấm FAIL đúng quy tắc.
+- **Chạy lại README nộp** (người không viết README): mọi lệnh ở mục 3 của `submission/README.md` cho đúng số đã ghi. Phát hiện `python -m src.redteam` crash `UnicodeEncodeError` trên console Windows không bật UTF-8; đã sửa.
+- Tích hợp: chuyển test sang `unittest`, import kiểu package `src` theo khung của Thịnh; thử ghép PR #1 với PR #2 trước khi merge.
+- Dùng AI coding assistant (Claude Code) để viết verifier, test, red team và kiểm số liệu; tôi đọc, chạy lại và chịu trách nhiệm giải thích verifier. Đã ghi trong README.
 
 ### Bằng chứng
 
-Chưa cập nhật; thành viên tự ghi đường dẫn file hoặc mã commit và cách chạy lại.
+- PR #1 (merge `df34a9b`), commit `a7dae71` (verifier, test, red team), `8d491ac` (chuyển sang unittest).
+- Test: `python3 -m pytest -q tests/` (37 passed, gồm 8 test verifier với 47 ca qua `subTest`); riêng verifier: `python3 -m unittest discover -s tests -p test_verifier.py -v` (8 test OK).
+- Red team: `python3 -m src.redteam` (in lại bảng trong `data/redteam.md`, dòng cuối: `naive_int 4, naive_regex 4, verifier.py 0`).
+- Chấm lại dữ liệu thật: `python3 src/generate_dataset.py rescore --runs data/runs.jsonl --out /tmp/rescored.jsonl` rồi `cmp data/runs.jsonl /tmp/rescored.jsonl` (giống hệt từng byte); lặp cho từng file `runs.jsonl` trong `data/`.
 
 ## Hoàng Minh Quyền - 2A202603961
 
