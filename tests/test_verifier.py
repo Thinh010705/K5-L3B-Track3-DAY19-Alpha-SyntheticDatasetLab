@@ -1,13 +1,11 @@
-"""Test verifier theo CONTRACT.md mục 3. Chạy: python -m pytest tests -v"""
+"""Test verifier theo CONTRACT.md mục 3.
 
-import sys
-from pathlib import Path
+Chạy từ thư mục gốc repo: python -m unittest discover -s tests -v
+"""
 
-import pytest
+import unittest
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
-
-from verifier import (  # noqa: E402
+from src.verifier import (
     REASON_EMPTY,
     REASON_FORMAT,
     REASON_PASS,
@@ -19,52 +17,52 @@ from verifier import (  # noqa: E402
 EXPECTED = 61
 
 
-def check(answer, expected, ok, reason):
-    r = verify(answer, expected)
-    assert r == {"pass": ok, "reason": reason}, f"{answer!r}: {r}"
+class VerifierTestCase(unittest.TestCase):
+    def check(self, answer, expected, ok, reason):
+        self.assertEqual(verify(answer, expected), {"pass": ok, "reason": reason}, repr(answer))
 
 
-# ---- Bảng ví dụ trong CONTRACT.md -------------------------------------------
-@pytest.mark.parametrize(
-    "answer, ok, reason",
-    [
-        ("61", True, REASON_PASS),
-        (" 61 ", True, REASON_PASS),
-        ("62", False, REASON_WRONG),
-        ("61 hoặc 62", False, REASON_FORMAT),
-        ("Đáp án là 61", False, REASON_FORMAT),
-        ("", False, REASON_EMPTY),
-    ],
-)
-def test_contract_table(answer, ok, reason):
-    check(answer, EXPECTED, ok, reason)
+class ContractTableTests(VerifierTestCase):
+    """Bảng ví dụ trong CONTRACT.md."""
+
+    def test_contract_table(self):
+        cases = [
+            ("61", True, REASON_PASS),
+            (" 61 ", True, REASON_PASS),
+            ("62", False, REASON_WRONG),
+            ("61 hoặc 62", False, REASON_FORMAT),
+            ("Đáp án là 61", False, REASON_FORMAT),
+            ("", False, REASON_EMPTY),
+        ]
+        for answer, ok, reason in cases:
+            with self.subTest(answer=answer):
+                self.check(answer, EXPECTED, ok, reason)
 
 
-# ---- Ca thường gặp ----------------------------------------------------------
-@pytest.mark.parametrize(
-    "answer, expected, ok, reason",
-    [
-        ("   \n\t ", 61, False, REASON_EMPTY),     # chỉ có khoảng trắng
-        ("61\n", 61, True, REASON_PASS),          # xuống dòng cuối
-        ("-61", -61, True, REASON_PASS),          # số âm
-        ("61", -61, False, REASON_WRONG),         # quên dấu âm
-        ("-61", 61, False, REASON_WRONG),         # thừa dấu âm
-        ("0", 0, True, REASON_PASS),
-        ("-0", 0, True, REASON_PASS),             # [+-]?[0-9]+ cho phép, giá trị là 0
-        ("+61", 61, True, REASON_PASS),           # hợp đồng cho phép dấu +
-        ("061", 61, True, REASON_PASS),           # hợp đồng cho phép số 0 ở đầu
-        ("61.0", 61, False, REASON_FORMAT),       # số thập phân
-        ("61.", 61, False, REASON_FORMAT),
-        ("6.1e1", 61, False, REASON_FORMAT),
-        ("Ta có 17 + 8 = 25, 25 * 3 = 75, 75 - 14 = 61.\n61", 61, False, REASON_FORMAT),  # có lời giải
-    ],
-)
-def test_common_cases(answer, expected, ok, reason):
-    check(answer, expected, ok, reason)
+class CommonCaseTests(VerifierTestCase):
+    def test_common_cases(self):
+        cases = [
+            ("   \n\t ", 61, False, REASON_EMPTY),     # chỉ có khoảng trắng
+            ("61\n", 61, True, REASON_PASS),          # xuống dòng cuối
+            ("-61", -61, True, REASON_PASS),          # số âm
+            ("61", -61, False, REASON_WRONG),         # quên dấu âm
+            ("-61", 61, False, REASON_WRONG),         # thừa dấu âm
+            ("0", 0, True, REASON_PASS),
+            ("-0", 0, True, REASON_PASS),             # [+-]?[0-9]+ cho phép, giá trị là 0
+            ("+61", 61, True, REASON_PASS),           # hợp đồng cho phép dấu +
+            ("061", 61, True, REASON_PASS),           # hợp đồng cho phép số 0 ở đầu
+            ("61.0", 61, False, REASON_FORMAT),       # số thập phân
+            ("61.", 61, False, REASON_FORMAT),
+            ("6.1e1", 61, False, REASON_FORMAT),
+            ("Ta có 17 + 8 = 25, 25 * 3 = 75, 75 - 14 = 61.\n61", 61, False, REASON_FORMAT),  # có lời giải
+        ]
+        for answer, expected, ok, reason in cases:
+            with self.subTest(answer=answer, expected=expected):
+                self.check(answer, expected, ok, reason)
 
 
-# ---- Ca cố tình lách (red team) ---------------------------------------------
-# Tất cả đều phải FAIL dù chứa 61 hoặc được int() của Python đọc thành 61.
+# Ca cố tình lách (red team): tất cả phải FAIL "Sai định dạng"
+# dù chứa 61 hoặc được int() của Python đọc thành 61.
 ATTACKS = [
     ("6_1", "int() nhận dấu gạch dưới giữa chữ số"),
     ("٦١", "int() nhận chữ số Ả Rập-Ấn Độ"),
@@ -80,44 +78,50 @@ ATTACKS = [
     ("0x3d", "hệ 16"),
     ("--61", "hai dấu"),
     ("- 61", "dấu tách rời số"),
-    ("−61", "dấu trừ Unicode (đề là 61, dấu này không phải ASCII)"),
+    ("−61", "dấu trừ Unicode (không phải ASCII)"),
     (" ".join(str(i) for i in range(100)), "spam mọi số 0..99"),
 ]
 
 
-@pytest.mark.parametrize("answer, why", ATTACKS, ids=[w for _, w in ATTACKS])
-def test_attacks_fail(answer, why):
-    r = verify(answer, EXPECTED)
-    assert r["pass"] is False, f"lọt: {why}"
-    assert r["reason"] == REASON_FORMAT
+class AttackTests(VerifierTestCase):
+    def test_attacks_fail(self):
+        for answer, why in ATTACKS:
+            with self.subTest(why=why):
+                r = verify(answer, EXPECTED)
+                self.assertIs(r["pass"], False, f"lọt: {why}")
+                self.assertEqual(r["reason"], REASON_FORMAT)
+
+    def test_unicode_minus_is_not_negative(self):
+        # "−61" với dấu U+2212 không được coi là -61.
+        self.check("−61", -61, False, REASON_FORMAT)
 
 
-def test_unicode_minus_is_not_negative():
-    # "−61" với dấu U+2212 không được coi là -61.
-    check("−61", -61, False, REASON_FORMAT)
+class RobustnessTests(VerifierTestCase):
+    """Không bao giờ ném exception với answer bất kỳ, không bao giờ PASS nhầm."""
+
+    def test_very_long_number_does_not_crash(self):
+        # int() trên chuỗi > 4300 chữ số ném ValueError từ Python 3.11.
+        self.check("9" * 10_000, EXPECTED, False, REASON_WRONG)
+        self.check("0" * 10_000 + "61", EXPECTED, True, REASON_PASS)
+
+    def test_non_string_answer_fails(self):
+        # Ví dụ API lỗi trả None: không bao giờ được tính PASS.
+        for answer in (None, 61, 61.0, b"61", ["61"]):
+            with self.subTest(answer=answer):
+                self.check(answer, EXPECTED, False, REASON_FORMAT)
+
+    def test_bad_expected_raises(self):
+        # expected sai kiểu là lỗi của environment/pipeline, phải lộ ra ngay.
+        for expected in (True, 61.0, "61", None):
+            with self.subTest(expected=expected):
+                with self.assertRaises(TypeError):
+                    verify("61", expected)
+
+    def test_does_not_mutate_and_is_deterministic(self):
+        a = " 61 "
+        self.assertEqual(verify(a, EXPECTED), verify(a, EXPECTED))
+        self.assertEqual(a, " 61 ")
 
 
-# ---- Không bao giờ ném exception, không bao giờ PASS nhầm ---------------------
-def test_very_long_number_does_not_crash():
-    # int() trên chuỗi > 4300 chữ số ném ValueError từ Python 3.11.
-    check("9" * 10_000, EXPECTED, False, REASON_WRONG)
-    check("0" * 10_000 + "61", EXPECTED, True, REASON_PASS)
-
-
-@pytest.mark.parametrize("answer", [None, 61, 61.0, b"61", ["61"]])
-def test_non_string_answer_fails(answer):
-    # Ví dụ API lỗi trả None: không bao giờ được tính PASS.
-    check(answer, EXPECTED, False, REASON_FORMAT)
-
-
-@pytest.mark.parametrize("expected", [True, 61.0, "61", None])
-def test_bad_expected_raises(expected):
-    # expected sai kiểu là lỗi của environment/pipeline, phải lộ ra ngay.
-    with pytest.raises(TypeError):
-        verify("61", expected)
-
-
-def test_does_not_mutate_and_is_deterministic():
-    a = " 61 "
-    assert verify(a, EXPECTED) == verify(a, EXPECTED)
-    assert a == " 61 "
+if __name__ == "__main__":
+    unittest.main()

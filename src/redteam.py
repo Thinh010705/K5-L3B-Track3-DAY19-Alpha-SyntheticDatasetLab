@@ -1,8 +1,9 @@
 """Red team cho verifier: chạy các output cố tình lách qua 2 cách cài đặt ngây thơ
 và qua verifier thật (verifier.py), in bảng Markdown để dán vào README.
 
-Chạy: python src/redteam.py            (in ra màn hình)
-      python src/redteam.py > data/redteam.md
+Chạy từ thư mục gốc repo:
+      python -m src.redteam                    (in ra màn hình)
+      python -X utf8 -m src.redteam > data/redteam.md
 
 Hai cách ngây thơ đều trông như làm đúng CONTRACT.md mục 3:
   naive_int   : int(answer.strip()), bắt ValueError -> FAIL.
@@ -14,10 +15,8 @@ from __future__ import annotations
 
 import re
 import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from verifier import VERIFIER_VERSION, verify  # noqa: E402
+from src.verifier import VERIFIER_VERSION, verify
 
 EXPECTED = 61  # (17 + 8) * 3 - 14
 
